@@ -1,0 +1,166 @@
+{
+  "user": {
+    "id": "PH-1234-5678-9012",
+    "name": "Juan Dela Cruz",
+    "dob": "1990-05-14",
+    "age": 34,
+    "blood_type": "A+",
+    "address": "123 Rizal Street, Makati City, Metro Manila",
+    "emergency_contact": "Maria Dela Cruz (+63 912 345 6789)",
+    "philhealth": "PH-1234-5678",
+    "sss": "123456789",
+    "avatar": null,
+    "allergies": ["Lactose", "Peanuts"],
+    "medical_alerts": ["Hypertension", "Allergies"]
+  },
+  "medications": [
+    { "id": "m1", "name": "Amlodipine 5mg", "frequency": "Once daily", "prescribed_by": "Dr. Abby Lauren Mante", "since": "2023-01-15", "active": true },
+    { "id": "m2", "name": "Losartan 50mg", "frequency": "Twice daily", "prescribed_by": "Dr. Abby Lauren Mante", "since": "2023-01-15", "active": true },
+    { "id": "m3", "name": "Aspirin 80mg", "frequency": "Once daily", "prescribed_by": "Dr. Michael Vincent Bucol", "since": "2022-06-01", "active": true },
+    { "id": "m4", "name": "Metformin 500mg", "frequency": "With meals", "prescribed_by": "Dr. Jaylord Abansado", "since": "2021-11-20", "active": false }
+  ],
+  "medical_history": [
+    { "id": "h1", "condition": "Hypertension", "diagnosed": "2021-03-10", "status": "Ongoing", "doctor": "Dr. Abby Lauren Mante" },
+    { "id": "h2", "condition": "Type 2 Diabetes (Pre-diabetic)", "diagnosed": "2021-11-20", "status": "Managed", "doctor": "Dr. Jaylord Abansado" },
+    { "id": "h3", "condition": "Appendectomy", "diagnosed": "2015-07-05", "status": "Resolved", "doctor": "Dr. Reynaldo Santos" }
+  ],
+  "lab_results": [
+    { "id": "l1", "test": "Complete Blood Count (CBC)", "date": "2024-01-20", "status": "Normal", "file": null },
+    { "id": "l2", "test": "Lipid Panel", "date": "2024-01-20", "status": "Borderline", "file": null },
+    { "id": "l3", "test": "HbA1c", "date": "2023-11-15", "status": "Elevated", "file": null },
+    { "id": "l4", "test": "Urinalysis", "date": "2023-09-10", "status": "Normal", "file": null }
+  ],
+  "vaccinations": [
+    { "id": "v1", "vaccine": "COVID-19 (Pfizer)", "dose": "Booster (3rd dose)", "date": "2022-10-15", "facility": "Makati Medical Center" },
+    { "id": "v2", "vaccine": "Influenza", "dose": "Annual", "date": "2024-01-10", "facility": "Ospital ng Makati" },
+    { "id": "v3", "vaccine": "Hepatitis B", "dose": "Complete (3 doses)", "date": "2019-03-01", "facility": "DOH - Makati City" },
+    { "id": "v4", "vaccine": "Pneumococcal", "dose": "1st dose", "date": "2023-05-20", "facility": "Makati Medical Center" }
+  ],
+  "past_diagnoses": [
+    { "id": "d1", "diagnosis": "Community-acquired Pneumonia", "date": "2020-03-15", "hospital": "Makati Medical Center", "doctor": "Dr. Reynaldo Santos", "resolved": true },
+    { "id": "d2", "diagnosis": "Urinary Tract Infection", "date": "2022-08-20", "hospital": "Asian Hospital", "doctor": "Dr. Maria Santos", "resolved": true }
+  ],
+  "doctors": [
+    {
+      "id": "doc1",
+      "name": "Dr. Abby Lauren Mante",
+      "specialty": "Cardiologist",
+      "hospital": "Tagbilaran Medical Center",
+      "rating": 4.7,
+      "reviews": 128,
+      "available_today": true,
+      "next_available": "Today",
+      "lat": 9.6534,
+      "lng": 123.8595,
+      "schedule": ["09:00 AM", "10:30 AM", "01:00 PM", "02:30 PM", "05:00 PM"],
+      "fee": 800,
+      "experience": "12 years",
+      "education": "UP Manila College of Medicine",
+      "about": "Specializes in cardiovascular diseases, hypertension management, and preventive cardiology.",
+      "avatar_color": "#EFF6FF",
+      "avatar_text_color": "#2563EB"
+    },
+    {
+      "id": "doc2",
+      "name": "Dr. Michael Vincent Bucol",
+      "specialty": "General Practitioner",
+      "hospital": "Arca Medical Center",
+      "rating": 4.7,
+      "reviews": 95,
+      "available_today": true,
+      "next_available": "Today",
+      "lat": 9.6580,
+      "lng": 123.8620,
+      "schedule": ["08:00 AM", "09:30 AM", "11:00 AM", "02:00 PM", "04:00 PM"],
+      "fee": 500,
+      "experience": "8 years",
+      "education": "Cebu Institute of Medicine",
+      "about": "General medicine practitioner with expertise in family medicine and preventive care.",
+      "avatar_color": "#F0FDF4",
+      "avatar_text_color": "#16A34A"
+    },
+    {
+      "id": "doc3",
+      "name": "Dr. Jaylord Abansado",
+      "specialty": "Pediatrician",
+      "hospital": "Philippine General Hospital",
+      "rating": 4.7,
+      "reviews": 203,
+      "available_today": false,
+      "next_available": "Feb 20",
+      "lat": 9.6510,
+      "lng": 123.8570,
+      "schedule": ["10:00 AM", "11:30 AM", "02:00 PM", "03:30 PM"],
+      "fee": 600,
+      "experience": "10 years",
+      "education": "UST Faculty of Medicine",
+      "about": "Pediatric specialist with focus on child development, vaccinations, and neonatal care.",
+      "avatar_color": "#FFF7ED",
+      "avatar_text_color": "#EA580C"
+    },
+    {
+      "id": "doc4",
+      "name": "Dr. Maria Santos",
+      "specialty": "Cardiologist",
+      "hospital": "Makati Medical Center",
+      "rating": 4.9,
+      "reviews": 312,
+      "available_today": true,
+      "next_available": "Today",
+      "lat": 14.5564,
+      "lng": 121.0166,
+      "schedule": ["09:00 AM", "10:00 AM", "01:00 PM", "03:00 PM"],
+      "fee": 1200,
+      "experience": "18 years",
+      "education": "UP Manila College of Medicine",
+      "about": "Senior cardiologist with expertise in interventional cardiology and cardiac rehabilitation.",
+      "avatar_color": "#FDF4FF",
+      "avatar_text_color": "#9333EA"
+    },
+    {
+      "id": "doc5",
+      "name": "Dr. Reynaldo Cruz",
+      "specialty": "General Practitioner",
+      "hospital": "Philippine General Hospital",
+      "rating": 4.5,
+      "reviews": 178,
+      "available_today": true,
+      "next_available": "Today",
+      "lat": 14.5835,
+      "lng": 120.9886,
+      "schedule": ["08:30 AM", "10:00 AM", "01:30 PM", "04:00 PM"],
+      "fee": 450,
+      "experience": "15 years",
+      "education": "Far Eastern University Institute of Medicine",
+      "about": "Experienced GP providing comprehensive primary care, health screenings, and chronic disease management.",
+      "avatar_color": "#ECFDF5",
+      "avatar_text_color": "#059669"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt1",
+      "doctor_id": "doc1",
+      "doctor_name": "Dr. Abby Lauren Mante",
+      "specialty": "Cardiologist",
+      "hospital": "Tagbilaran Medical Center",
+      "date": "2024-02-18",
+      "time": "01:00 PM",
+      "status": "confirmed",
+      "type": "Follow-up",
+      "notes": "Cardiology Checkup"
+    },
+    {
+      "id": "apt2",
+      "doctor_id": "doc2",
+      "doctor_name": "Dr. Michael Vincent Bucol",
+      "specialty": "General Practitioner",
+      "hospital": "Arca Medical Center",
+      "date": "2024-03-05",
+      "time": "09:30 AM",
+      "status": "pending",
+      "type": "General Consultation",
+      "notes": "Annual physical exam"
+    }
+  ]
+}
