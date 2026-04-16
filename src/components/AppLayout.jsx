@@ -82,7 +82,14 @@ export default function AppLayout() {
         </div>
 
         {/* Nav */}
-        <nav style={{ flex: 1, overflowY: 'auto', padding: '12px 12px' }}>
+        <nav
+          style={{
+            flex: 1,
+            overflowY: 'auto',
+            padding: '12px 12px',
+            paddingBottom: 'calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px))'
+          }}
+        >
           {navItems.map(({ path, icon: Icon, label }) => (
             <button key={path} onClick={() => { navigate(path); setSidebarOpen(false) }}
               style={{

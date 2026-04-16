@@ -88,9 +88,10 @@ export default function HomePage() {
       {/* Quick Actions */}
       <div style={{ marginBottom: 24 }}>
         <h2 style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 14 }}>Quick Actions</h2>
-        <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
+        <div className="home-quick-actions-row" style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
           {quickActions.map(({ label, icon: Icon, path, color, iconColor }) => (
             <button key={label} onClick={() => navigate(path)}
+              className="home-quick-action-card"
               style={{
                 display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
                 padding: '16px 20px', borderRadius: 'var(--radius)',
