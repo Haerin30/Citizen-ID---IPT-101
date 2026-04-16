@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { getSupabase } from '../lib/supabase'
 import {
   Home, Calendar, FileText, Pill, Syringe,
   AlertCircle, QrCode, User, LogOut, Bell,
@@ -33,8 +34,46 @@ export default function AppLayout() {
   const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [notifCount] = useState(2)
+  const [displayName, setDisplayName] = useState('Loading...')
+  const [nameLoading, setNameLoading] = useState(true)
 
-  const name = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'User'
+  useEffect(() => {
+    let mounted = true
+
+    async function loadDisplayName() {
+      setNameLoading(true)
+      try {
+        const supabase = await getSupabase()
+        const { data: { user: authUser } } = await supabase.auth.getUser()
+
+        if (!authUser) {
+          if (mounted) {
+            setDisplayName(user?.email || 'User')
+            setNameLoading(false)
+          }
+          return
+        }
+
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('full_name')
+          .eq('id', authUser.id)
+          .single()
+
+        const resolvedName = profile?.full_name || authUser.email || user?.email || 'User'
+        if (mounted) setDisplayName(resolvedName)
+      } catch {
+        if (mounted) setDisplayName(user?.email || 'User')
+      } finally {
+        if (mounted) setNameLoading(false)
+      }
+    }
+
+    loadDisplayName()
+    return () => { mounted = false }
+  }, [user?.id, user?.email])
+
+  const name = nameLoading ? 'Loading...' : displayName
   const citizenId = user?.user_metadata?.citizen_id || 'PH-1234-5678'
 
   const isActive = (path) => path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)

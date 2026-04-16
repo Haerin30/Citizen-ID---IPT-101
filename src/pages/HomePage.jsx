@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import db from '../data/db.json'
+import { getSupabase } from '../lib/supabase'
 import {
   Calendar, FileText, Pill, Syringe,
   AlertCircle, QrCode, ChevronRight,
@@ -33,8 +34,46 @@ function statusBadge(status) {
 export default function HomePage() {
   const { user } = useAuth()
   const navigate = useNavigate()
-  const name = user?.user_metadata?.full_name || 'Juan Dela Cruz'
+  const [displayName, setDisplayName] = useState('Loading...')
+  const [nameLoading, setNameLoading] = useState(true)
+  const name = nameLoading ? 'Loading...' : displayName
   const citizenId = user?.user_metadata?.citizen_id || 'PH-1234-5678'
+
+  useEffect(() => {
+    let mounted = true
+
+    async function loadDisplayName() {
+      setNameLoading(true)
+      try {
+        const supabase = await getSupabase()
+        const { data: { user: authUser } } = await supabase.auth.getUser()
+
+        if (!authUser) {
+          if (mounted) {
+            setDisplayName(user?.email || 'User')
+            setNameLoading(false)
+          }
+          return
+        }
+
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('full_name')
+          .eq('id', authUser.id)
+          .single()
+
+        const resolvedName = profile?.full_name || authUser.email || user?.email || 'User'
+        if (mounted) setDisplayName(resolvedName)
+      } catch {
+        if (mounted) setDisplayName(user?.email || 'User')
+      } finally {
+        if (mounted) setNameLoading(false)
+      }
+    }
+
+    loadDisplayName()
+    return () => { mounted = false }
+  }, [user?.id, user?.email])
 
   const upcomingAppointments = db.appointments.filter(a => a.status !== 'cancelled').slice(0, 2)
 
@@ -51,7 +90,13 @@ export default function HomePage() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 14, fontWeight: 700
               }}>
-                {name.split(' ').map(n => n[0]).slice(0, 2).join('')}
+                {name
+                  .split(' ')
+                  .filter(Boolean)
+                  .map(n => n[0])
+                  .slice(0, 2)
+                  .join('')
+                  .toUpperCase()}
               </div>
               <div>
                 <div style={{ fontSize: 15, fontWeight: 700 }}>{name}</div>
