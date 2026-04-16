@@ -291,7 +291,12 @@ body {
 
 /* Responsive */
 @media (max-width: 768px) {
-  .sidebar { transform: translateX(-100%); }
+  .sidebar {
+    transform: translateX(-100%);
+    width: min(88vw, 320px);
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    z-index: 110;
+  }
   .sidebar.open { transform: translateX(0); }
   .main-content { margin-left: 0; padding-bottom: 80px; }
   .mobile-nav { display: block; }
